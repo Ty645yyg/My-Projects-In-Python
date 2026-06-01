@@ -33,4 +33,4 @@ class Display:
 if __name__ == "__main__":
     print("This is only module file :(")
 else:
-    print("Welcome to Pointer v1.0-beta\nSource code: Notting...")
+    print("Welcome to Pointer v1.0-beta\nSource code: https://github.com/Ty645yyg/My-Projects-In-Python/blob/main/pointer.py")
