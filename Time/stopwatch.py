@@ -1,7 +1,7 @@
 # stopwatch.py
 """
-Модуль секундомера. Только для импорта.
-Использование:
+Stopwatch module. Import-only module.
+Usage:
     from stopwatch import Stopwatch
     sw = Stopwatch()
     sw.start()
@@ -14,7 +14,7 @@ import time
 
 
 class Stopwatch:
-    """Секундомер с поддержкой пауз и сброса."""
+    """A stopwatch with pause and reset support."""
 
     def __init__(self):
         self._start_time = None
@@ -22,31 +22,31 @@ class Stopwatch:
         self._running = False
 
     def start(self):
-        """Запустить или возобновить."""
+        """Start or resume the stopwatch."""
         if not self._running:
             self._start_time = time.perf_counter()
             self._running = True
 
     def stop(self):
-        """Остановить (пауза)."""
+        """Stop the stopwatch (pause)."""
         if self._running:
             self._elapsed += time.perf_counter() - self._start_time
             self._running = False
 
     def reset(self):
-        """Сбросить в ноль."""
+        """Reset the elapsed time to zero."""
         self._start_time = None
         self._elapsed = 0.0
         self._running = False
 
     def elapsed(self):
-        """Текущее время в секундах."""
+        """Return the elapsed time in seconds."""
         if self._running:
             return self._elapsed + (time.perf_counter() - self._start_time)
         return self._elapsed
 
     def elapsed_str(self):
-        """Время в формате ЧЧ:ММ:СС.мс"""
+        """Return the time in HH:MM:SS.mmm format."""
         total = self.elapsed()
         h = int(total // 3600)
         m = int((total % 3600) // 60)
