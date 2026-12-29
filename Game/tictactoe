@@ -1,10 +1,10 @@
 # tictactoe.py
 """
-Крестики-нолики с ИИ (минимакс). Только для импорта.
-Использование:
+Tic-tac-toe with AI (minimax algorithm). Import-only module.
+Usage:
     from tictactoe import play, TicTacToe
-    play()                      # интерактивная игра
-    g = TicTacToe(); g.play()
+    play()                      # start an interactive game
+    game = TicTacToe(); game.play()
 """
 
 import random
@@ -76,9 +76,9 @@ class TicTacToe:
         return best_move
 
     def play(self):
-        print("\n=== Крестики-нолики ===")
-        print("Ты играешь за X, ИИ за O.")
-        print("Клетки пронумерованы 1-9:")
+        print("\n=== Tic-Tac-Toe ===")
+        print("You play as X, and the AI plays as O.")
+        print("Cells are numbered 1-9:")
         print(" 1 | 2 | 3\n---+---+---\n 4 | 5 | 6\n---+---+---\n 7 | 8 | 9\n")
 
         human_turn = not self.ai_first
@@ -87,27 +87,27 @@ class TicTacToe:
             if w:
                 self.print_board()
                 if w == "draw":
-                    print("Ничья!")
+                    print("It's a draw!")
                 elif w == self.AI:
-                    print("ИИ победил :(")
+                    print("The AI won :(")
                 else:
-                    print("Ты победил! 🎉")
+                    print("You won! 🎉")
                 return w
 
             if human_turn:
                 while True:
                     try:
-                        move = int(input("Твой ход (1-9): ")) - 1
+                        move = int(input("Your move (1-9): ")) - 1
                         if move in self.available():
                             break
-                        print("Занято или неверно. Попробуй ещё.")
+                        print("That cell is occupied or the input is invalid. Try again.")
                     except ValueError:
-                        print("Введи число 1-9.")
+                        print("Enter a number from 1 to 9.")
                 self.board[move] = self.HUMAN
             else:
                 move = self.ai_move()
                 self.board[move] = self.AI
-                print(f"ИИ ходит в клетку {move + 1}")
+                print(f"The AI moves to cell {move + 1}")
                 self.print_board()
             human_turn = not human_turn
 
@@ -117,4 +117,4 @@ def play():
 
 
 if __name__ == "__main__":
-    print("Это модуль. Импортируй: from tictactoe import play; play()")
+    print("This is a module. Import it with: from tictactoe import play; play()")
