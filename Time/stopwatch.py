@@ -1,0 +1,66 @@
+# stopwatch.py
+"""
+Модуль секундомера. Только для импорта.
+Использование:
+    from stopwatch import Stopwatch
+    sw = Stopwatch()
+    sw.start()
+    ...
+    print(sw.elapsed())
+    sw.stop()
+"""
+
+import time
+
+
+class Stopwatch:
+    """Секундомер с поддержкой пауз и сброса."""
+
+    def __init__(self):
+        self._start_time = None
+        self._elapsed = 0.0
+        self._running = False
+
+    def start(self):
+        """Запустить или возобновить."""
+        if not self._running:
+            self._start_time = time.perf_counter()
+            self._running = True
+
+    def stop(self):
+        """Остановить (пауза)."""
+        if self._running:
+            self._elapsed += time.perf_counter() - self._start_time
+            self._running = False
+
+    def reset(self):
+        """Сбросить в ноль."""
+        self._start_time = None
+        self._elapsed = 0.0
+        self._running = False
+
+    def elapsed(self):
+        """Текущее время в секундах."""
+        if self._running:
+            return self._elapsed + (time.perf_counter() - self._start_time)
+        return self._elapsed
+
+    def elapsed_str(self):
+        """Время в формате ЧЧ:ММ:СС.мс"""
+        total = self.elapsed()
+        h = int(total // 3600)
+        m = int((total % 3600) // 60)
+        s = int(total % 60)
+        ms = int((total - int(total)) * 1000)
+        return f"{h:02d}:{m:02d}:{s:02d}.{ms:03d}"
+
+    @property
+    def running(self):
+        return self._running
+
+    def __enter__(self):
+        self.start()
+        return self
+
+    def __exit__(self, *args):
+        self.stop()
