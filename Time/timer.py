@@ -1,7 +1,7 @@
 # timer.py
 """
-Модуль таймера обратного отсчёта. Только для импорта.
-Использование:
+Countdown timer module. Import-only module.
+Usage:
     from timer import Timer
     t = Timer(10)
     t.start()
@@ -15,7 +15,7 @@ import threading
 
 
 class Timer:
-    """Таймер обратного отсчёта с паузой, сбросом и колбэком."""
+    """A countdown timer with pause, reset, and callback support."""
 
     def __init__(self, seconds, on_finish=None):
         if seconds < 0:
@@ -30,7 +30,7 @@ class Timer:
         self._thread = None
 
     def start(self):
-        """Запустить или возобновить отсчёт."""
+        """Start or resume the countdown."""
         with self._lock:
             if self._running or self._finished:
                 return
@@ -58,7 +58,7 @@ class Timer:
             cb()
 
     def pause(self):
-        """Приостановить."""
+        """Pause the countdown."""
         with self._lock:
             if self._running:
                 self._remaining -= time.perf_counter() - self._start_time
@@ -67,7 +67,7 @@ class Timer:
                 self._running = False
 
     def reset(self, seconds=None):
-        """Сбросить (опционально на новое время)."""
+        """Reset the timer, optionally setting a new duration."""
         with self._lock:
             if seconds is not None:
                 self._total = float(seconds)
@@ -76,7 +76,7 @@ class Timer:
             self._finished = False
 
     def remaining(self):
-        """Оставшееся время в секундах."""
+        """Return the remaining time in seconds."""
         with self._lock:
             if self._running:
                 r = self._remaining - (time.perf_counter() - self._start_time)
@@ -84,7 +84,7 @@ class Timer:
             return self._remaining
 
     def remaining_str(self):
-        """Оставшееся время в формате ММ:СС.мс"""
+        """Return the remaining time in MM:SS.mmm format."""
         total = self.remaining()
         m = int(total // 60)
         s = int(total % 60)
@@ -102,6 +102,6 @@ class Timer:
             return self._running
 
     def wait(self):
-        """Блокирующее ожидание завершения."""
+        """Block until the timer finishes."""
         while not self.finished:
             time.sleep(0.01)
