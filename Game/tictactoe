@@ -1,0 +1,120 @@
+# tictactoe.py
+"""
+Крестики-нолики с ИИ (минимакс). Только для импорта.
+Использование:
+    from tictactoe import play, TicTacToe
+    play()                      # интерактивная игра
+    g = TicTacToe(); g.play()
+"""
+
+import random
+
+
+class TicTacToe:
+    EMPTY = " "
+    HUMAN = "X"
+    AI = "O"
+
+    WIN_LINES = [
+        (0, 1, 2), (3, 4, 5), (6, 7, 8),
+        (0, 3, 6), (1, 4, 7), (2, 5, 8),
+        (0, 4, 8), (2, 4, 6),
+    ]
+
+    def __init__(self, ai_first=False):
+        self.board = [self.EMPTY] * 9
+        self.ai_first = ai_first
+
+    def print_board(self):
+        print()
+        for r in range(3):
+            row = " | ".join(self.board[r * 3:r * 3 + 3])
+            print(f" {row}")
+            if r < 2:
+                print("---+---+---")
+        print()
+
+    def winner(self, board=None):
+        b = board if board is not None else self.board
+        for a, c, d in self.WIN_LINES:
+            if b[a] != self.EMPTY and b[a] == b[c] == b[d]:
+                return b[a]
+        if self.EMPTY not in b:
+            return "draw"
+        return None
+
+    def available(self, board=None):
+        b = board if board is not None else self.board
+        return [i for i, v in enumerate(b) if v == self.EMPTY]
+
+    def _minimax(self, board, is_ai, depth=0):
+        result = self.winner(board)
+        if result == self.AI:
+            return 10 - depth
+        if result == self.HUMAN:
+            return depth - 10
+        if result == "draw":
+            return 0
+
+        scores = []
+        for i in self.available(board):
+            board[i] = self.AI if is_ai else self.HUMAN
+            scores.append(self._minimax(board, not is_ai, depth + 1))
+            board[i] = self.EMPTY
+        return max(scores) if is_ai else min(scores)
+
+    def ai_move(self):
+        best_score = -float("inf")
+        best_move = None
+        for i in self.available():
+            self.board[i] = self.AI
+            score = self._minimax(self.board, False)
+            self.board[i] = self.EMPTY
+            if score > best_score:
+                best_score = score
+                best_move = i
+        return best_move
+
+    def play(self):
+        print("\n=== Крестики-нолики ===")
+        print("Ты играешь за X, ИИ за O.")
+        print("Клетки пронумерованы 1-9:")
+        print(" 1 | 2 | 3\n---+---+---\n 4 | 5 | 6\n---+---+---\n 7 | 8 | 9\n")
+
+        human_turn = not self.ai_first
+        while True:
+            w = self.winner()
+            if w:
+                self.print_board()
+                if w == "draw":
+                    print("Ничья!")
+                elif w == self.AI:
+                    print("ИИ победил :(")
+                else:
+                    print("Ты победил! 🎉")
+                return w
+
+            if human_turn:
+                while True:
+                    try:
+                        move = int(input("Твой ход (1-9): ")) - 1
+                        if move in self.available():
+                            break
+                        print("Занято или неверно. Попробуй ещё.")
+                    except ValueError:
+                        print("Введи число 1-9.")
+                self.board[move] = self.HUMAN
+            else:
+                move = self.ai_move()
+                self.board[move] = self.AI
+                print(f"ИИ ходит в клетку {move + 1}")
+                self.print_board()
+            human_turn = not human_turn
+
+
+def play():
+    TicTacToe().play()
+
+
+if __name__ == "__main__":
+    print("Это модуль. Импортируй: from tictactoe import play; play()")
