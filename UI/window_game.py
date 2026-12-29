@@ -31,8 +31,6 @@ class WindowGame:
         self.make_button_window("button_pause", "PAUSE", 40, 118, self.pause_game, "#b17a2d")
         self.make_button_window("button_reset", "RESET", 40, 176, self.reset_game, "#456da8")
         self.make_button_window("button_exit", "EXIT", 40, 234, self.close_all, "#a84450")
-        self.root.bind_all("<KeyPress>", self.key_down)
-        self.root.bind_all("<KeyRelease>", self.key_up)
         self.spawn_coins()
         self.update_loop()
 
@@ -70,7 +68,7 @@ class WindowGame:
 
     def make_script_window(self):
         self.script = self.register(tk.Toplevel(self.root))
-        self.script.title("window_script.py — WASD")
+        self.script.title("SCRIPTWINDOW — WASD CONTROLS")
         self.script.geometry("330x265+900+270")
         self.script.configure(bg="#111820")
         tk.Label(self.script, text="SCRIPT MONITOR", bg="#111820", fg="#80e6b2",
@@ -90,6 +88,14 @@ class WindowGame:
         self.key_display = tk.Label(self.script, text="W: -   A: -   S: -   D: -",
                                     bg="#111820", fg="#ffcf70", font=("Consolas", 10))
         self.key_display.pack()
+        tk.Label(self.script, text="Click this window to take control. Move it anywhere.",
+                 bg="#111820", fg="#8b9bb2", font=("Consolas", 8)).pack(pady=(8, 0))
+        # Keyboard input is intentionally captured ONLY while SCRIPTWINDOW has focus.
+        self.script.bind("<KeyPress>", self.key_down)
+        self.script.bind("<KeyRelease>", self.key_up)
+        self.script.bind("<FocusOut>", self.clear_keys)
+        for widget in self.script.winfo_children():
+            widget.bind("<Button-1>", lambda _event: self.script.focus_force())
 
     def make_help_window(self):
         self.help = self.register(tk.Toplevel(self.root))
@@ -136,6 +142,10 @@ class WindowGame:
                                 fill="#55d6a3", outline="white", width=2)
         self.canvas.create_text(12, 12, anchor="nw", text="COLLECT THE COINS",
                                 fill="#c5d0e3", font=("Consolas", 10, "bold"))
+
+    def clear_keys(self, _event=None):
+        self.keys.clear()
+        self.update_key_display()
 
     def key_down(self, event):
         key = event.keysym.lower()
