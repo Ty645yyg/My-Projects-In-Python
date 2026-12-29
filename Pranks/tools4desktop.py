@@ -36,7 +36,7 @@ class PhysicsObject:
         self.held = False
         self.item = canvas.create_text(
             x, y, text="⛏️" if kind == "pickaxe" else "🟩",
-            font=("Segoe UI Emoji",  thirty :=  thirty_size(kind)),
+            font=("Segoe UI Emoji", 28),
             tags=("physics_object",)
         )
         canvas.tag_bind(self.item, "<ButtonPress-1>", self.start_drag)
